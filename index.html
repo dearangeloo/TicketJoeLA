@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TicketJoe — World Cup Access 2026</title>
+<meta name="description" content="TicketJoe helps football fans find available tickets across all 2026 FIFA World Cup host cities in the United States, Mexico, and Canada." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">TJ</span>
+      <span class="logo-text">TicketJoe</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#seating">Seating</a>
+      <a href="#cities">Host Cities</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#why">Why Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reserve" class="nav-cta">Reserve a Seat</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?q=80&w=2400&auto=format&fit=crop" alt="Packed stadium under floodlights with fans cheering" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">⚽ 2026 FIFA World Cup™ &mdash; USA · Mexico · Canada</p>
+    <h1 class="hero-title">
+      <span class="hero-brand">TICKETJOE</span>
+      <span class="hero-sub">World Cup Access 2026</span>
+    </h1>
+    <h2 class="hero-tagline">Affordable World Cup Tickets for Every Fan</h2>
+    <p class="hero-quote">
+      &ldquo;Connecting football fans to the world's biggest tournament through trusted ticket sourcing
+      and convenient access across all host cities.&rdquo;
+    </p>
+
+    <!-- Ticket-stub search panel -->
+    <div class="search-card" id="search">
+      <div class="search-card-tab">Search Tickets</div>
+      <form class="search-form" id="searchForm">
+        <div class="field">
+          <label for="hostCity">Host City</label>
+          <select id="hostCity" name="hostCity">
+            <option value="">Any city</option>
+            <optgroup label="United States">
+              <option>East Rutherford (New York/New Jersey)</option>
+              <option>Arlington (Dallas)</option>
+              <option>Atlanta</option>
+              <option>Inglewood (Los Angeles)</option>
+              <option>Santa Clara (San Francisco Bay Area)</option>
+              <option>Houston</option>
+              <option>Seattle</option>
+              <option>Philadelphia</option>
+              <option>Kansas City</option>
+              <option>Foxborough (Boston)</option>
+              <option>Miami Gardens</option>
+            </optgroup>
+            <optgroup label="Mexico">
+              <option>Mexico City</option>
+              <option>Monterrey</option>
+              <option>Guadalajara</option>
+            </optgroup>
+            <optgroup label="Canada">
+              <option>Toronto</option>
+              <option>Vancouver</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="matchDate">Match Date</label>
+          <input type="date" id="matchDate" name="matchDate" min="2026-06-11" max="2026-07-19" />
+        </div>
+
+        <div class="field">
+          <label for="team">Team</label>
+          <input type="text" id="team" name="team" placeholder="e.g. Brazil, USA, Mexico" />
+        </div>
+
+        <div class="field">
+          <label for="stadium">Stadium</label>
+          <select id="stadium" name="stadium">
+            <option value="">Any stadium</option>
+            <option>New York New Jersey Stadium</option>
+            <option>Dallas Stadium</option>
+            <option>Atlanta Stadium</option>
+            <option>Los Angeles Stadium</option>
+            <option>San Francisco Bay Area Stadium</option>
+            <option>Houston Stadium</option>
+            <option>Seattle Stadium</option>
+            <option>Philadelphia Stadium</option>
+            <option>Kansas City Stadium</option>
+            <option>Boston Stadium</option>
+            <option>Miami Stadium</option>
+            <option>Estadio Azteca</option>
+            <option>Estadio BBVA</option>
+            <option>Estadio Akron</option>
+            <option>Toronto Stadium</option>
+            <option>BC Place Vancouver</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="category">Ticket Category</label>
+          <select id="category" name="category">
+            <option value="">Any category</option>
+            <option>VIP Hospitality</option>
+            <option>Premium Lower Bowl</option>
+            <option>Mid-Level Seats</option>
+            <option>Family Sections</option>
+            <option>Fan Sections</option>
+            <option>Accessible Seating</option>
+          </select>
+        </div>
+
+        <div class="field field-seats">
+          <label for="seats">Number of Seats</label>
+          <select id="seats" name="seats">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6+</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-gold search-submit">Search Tickets</button>
+      </form>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#cities" class="btn btn-outline">Browse Matches</a>
+      <a href="#cities" class="btn btn-outline">View Host Cities</a>
+      <a href="#reserve" class="btn btn-gold">Buy Tickets</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue" aria-hidden="true">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-copy">
+      <p class="eyebrow eyebrow-dark">About TicketJoe</p>
+      <h2>Your Gateway to the FIFA World Cup 2026™</h2>
+      <p>
+        Based in Los Angeles, California, TicketJoe World Cup Access helps football fans
+        discover available match tickets across all FIFA World Cup 2026 host cities.
+      </p>
+      <p class="about-mission">
+        Our mission is simple: make World Cup experiences more accessible, transparent,
+        and convenient for fans traveling from around the world.
+      </p>
+      <p>
+        Whether you're attending the Opening Match in Mexico City, a Quarter-final in Dallas,
+        or the Final in New York/New Jersey, TicketJoe helps you find seating options that fit
+        your budget and travel plans.
+      </p>
+      <a href="#reserve" class="btn btn-dark">Get Match Availability</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-ticket">
+        <span class="stat-number">16</span>
+        <span class="stat-label">Host Cities</span>
+      </div>
+      <div class="stat-ticket">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Host Nations</span>
+      </div>
+      <div class="stat-ticket">
+        <span class="stat-number">104</span>
+        <span class="stat-label">Matches Total</span>
+      </div>
+      <div class="stat-ticket">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Seating Categories</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STADIUM SEATING EXPERIENCE ============ -->
+<section class="seating" id="seating">
+  <div class="container">
+    <p class="eyebrow">Stadium Seating Experience</p>
+    <h2 class="section-title">Choose Your Perfect View</h2>
+    <p class="section-lede">
+      Preview the view from every level before you commit. Our interactive seating maps
+      show sightlines, distance to pitch, and atmosphere &mdash; so you know exactly what
+      you're booking.
+    </p>
+
+    <div class="seat-grid">
+
+      <article class="seat-card" data-cat="VIP Hospitality">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1522778034537-20a2486be803?q=80&w=1200&auto=format&fit=crop" alt="VIP hospitality lounge overlooking the pitch" />
+        </div>
+        <div class="seat-info">
+          <h3>VIP Hospitality</h3>
+          <p>Premium lounges, padded seating, and exclusive matchday access for the ultimate experience.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="VIP Hospitality">Preview view →</button>
+        </div>
+      </article>
+
+      <article class="seat-card" data-cat="Premium Lower Bowl">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=1200&auto=format&fit=crop" alt="Lower bowl seats close to the pitch" />
+        </div>
+        <div class="seat-info">
+          <h3>Premium Lower Bowl</h3>
+          <p>Close to the action with unobstructed sightlines along the touchline.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="Premium Lower Bowl">Preview view →</button>
+        </div>
+      </article>
+
+      <article class="seat-card" data-cat="Mid-Level Seats">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=1200&auto=format&fit=crop" alt="Mid-level stadium seating with full pitch view" />
+        </div>
+        <div class="seat-info">
+          <h3>Mid-Level Seats</h3>
+          <p>A balanced view of the full pitch at a comfortable, value-friendly price point.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="Mid-Level Seats">Preview view →</button>
+        </div>
+      </article>
+
+      <article class="seat-card" data-cat="Family Sections">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?q=80&w=1200&auto=format&fit=crop" alt="Families enjoying a match together in the stands" />
+        </div>
+        <div class="seat-info">
+          <h3>Family Sections</h3>
+          <p>Quieter seating blocks designed for fans attending with children.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="Family Sections">Preview view →</button>
+        </div>
+      </article>
+
+      <article class="seat-card" data-cat="Fan Sections">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop" alt="Energetic fan section with flags and chants" />
+        </div>
+        <div class="seat-info">
+          <h3>Fan Sections</h3>
+          <p>Stand with the loudest, most passionate supporters in the stadium.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="Fan Sections">Preview view →</button>
+        </div>
+      </article>
+
+      <article class="seat-card" data-cat="Accessible Seating">
+        <div class="seat-img">
+          <img src="https://images.unsplash.com/photo-1556056504-5f7637b9f6c1?q=80&w=1200&auto=format&fit=crop" alt="Wide accessible viewing platform in a stadium" />
+        </div>
+        <div class="seat-info">
+          <h3>Accessible Seating</h3>
+          <p>Wheelchair-accessible platforms with companion seating and clear sightlines.</p>
+          <button class="seat-preview-btn" data-target="seatModal" data-cat="Accessible Seating">Preview view →</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Seat preview modal -->
+<div class="modal" id="seatModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="seatModal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="seatModalTitle">
+    <button class="modal-close" data-close="seatModal" aria-label="Close preview">&times;</button>
+    <h3 id="seatModalTitle">VIP Hospitality</h3>
+    <div class="modal-map" id="seatMapVisual" aria-hidden="true">
+      <div class="pitch"></div>
+      <div class="seat-zone zone-1"></div>
+      <div class="seat-zone zone-2"></div>
+      <div class="seat-zone zone-3"></div>
+      <div class="seat-zone zone-4"></div>
+      <div class="seat-marker"></div>
+    </div>
+    <p id="seatModalDesc">Interactive seating map &mdash; the highlighted zone shows the approximate location and view for this category.</p>
+    <a href="#reserve" class="btn btn-gold" data-close="seatModal">Request these seats</a>
+  </div>
+</div>
+
+<!-- ============ HOST CITIES & STADIUMS ============ -->
+<section class="cities" id="cities">
+  <div class="container">
+    <p class="eyebrow">Host Cities &amp; Stadiums</p>
+    <h2 class="section-title">16 Cities. 3 Nations. One Tournament.</h2>
+
+    <div class="country-tabs" id="countryTabs">
+      <button class="country-tab active" data-country="usa">United States 🇺🇸</button>
+      <button class="country-tab" data-country="mexico">Mexico 🇲🇽</button>
+      <button class="country-tab" data-country="canada">Canada 🇨🇦</button>
+    </div>
+
+    <div class="city-grid" id="cityGrid">
+
+      <!-- USA -->
+      <div class="city-card" data-country="usa">
+        <h3>East Rutherford</h3>
+        <p>New York New Jersey Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Arlington</h3>
+        <p>Dallas Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Atlanta</h3>
+        <p>Atlanta Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Inglewood</h3>
+        <p>Los Angeles Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Santa Clara</h3>
+        <p>San Francisco Bay Area Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Houston</h3>
+        <p>Houston Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Seattle</h3>
+        <p>Seattle Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Philadelphia</h3>
+        <p>Philadelphia Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Kansas City</h3>
+        <p>Kansas City Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Foxborough</h3>
+        <p>Boston Stadium</p>
+      </div>
+      <div class="city-card" data-country="usa">
+        <h3>Miami Gardens</h3>
+        <p>Miami Stadium</p>
+      </div>
+
+      <!-- Mexico -->
+      <div class="city-card" data-country="mexico" hidden>
+        <h3>Mexico City</h3>
+        <p>Estadio Azteca</p>
+      </div>
+      <div class="city-card" data-country="mexico" hidden>
+        <h3>Monterrey</h3>
+        <p>Estadio BBVA</p>
+      </div>
+      <div class="city-card" data-country="mexico" hidden>
+        <h3>Guadalajara</h3>
+        <p>Estadio Akron</p>
+      </div>
+
+      <!-- Canada -->
+      <div class="city-card" data-country="canada" hidden>
+        <h3>Toronto</h3>
+        <p>Toronto Stadium</p>
+      </div>
+      <div class="city-card" data-country="canada" hidden>
+        <h3>Vancouver</h3>
+        <p>BC Place Vancouver</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOURNAMENT CALENDAR ============ -->
+<section class="calendar" id="calendar">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Tournament Calendar</p>
+    <h2 class="section-title section-title-light">FIFA World Cup 2026™</h2>
+
+    <table class="calendar-table">
+      <thead>
+        <tr><th>Stage</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Opening Match</td><td>June 11, 2026</td></tr>
+        <tr><td>Group Stage</td><td>June 11 &ndash; June 27</td></tr>
+        <tr><td>Round of 32</td><td>June 29 &ndash; July 3</td></tr>
+        <tr><td>Round of 16</td><td>July 4 &ndash; July 7</td></tr>
+        <tr><td>Quarter-finals</td><td>July 9 &ndash; July 11</td></tr>
+        <tr><td>Semi-finals</td><td>July 14 &ndash; July 15</td></tr>
+        <tr><td>Third-place Match</td><td>July 18</td></tr>
+        <tr class="row-final"><td>Final</td><td>July 19, 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ WHY FANS CHOOSE TICKETJOE ============ -->
+<section class="why" id="why">
+  <div class="container">
+    <p class="eyebrow eyebrow-dark">Why Fans Choose TicketJoe</p>
+    <h2 class="section-title">Everything you need for matchday</h2>
+
+    <ul class="why-list">
+      <li><span class="check">✓</span> Access to matches across all host cities</li>
+      <li><span class="check">✓</span> Multiple seating categories</li>
+      <li><span class="check">✓</span> Group and family ticket options</li>
+      <li><span class="check">✓</span> Support for international travelers</li>
+      <li><span class="check">✓</span> Match schedules and stadium guides</li>
+      <li><span class="check">✓</span> Secure online booking experience</li>
+      <li><span class="check">✓</span> Mobile ticket management</li>
+      <li><span class="check">✓</span> Customer support before and during the tournament</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GROUP BOOKINGS & TRAVEL PACKAGES ============ -->
+<section class="groups" id="groups">
+  <div class="container groups-grid">
+    <div class="groups-col">
+      <p class="eyebrow">Group Bookings</p>
+      <h2>Going with your crew?</h2>
+      <p>We help arrange seating for groups of every size and type.</p>
+      <div class="pill-list">
+        <span class="pill">Couples</span>
+        <span class="pill">Families</span>
+        <span class="pill">Friends</span>
+        <span class="pill">Supporters Clubs</span>
+        <span class="pill">Corporate Groups</span>
+      </div>
+    </div>
+    <div class="groups-col">
+      <p class="eyebrow">Travel Packages</p>
+      <h2>More than just a ticket</h2>
+      <p>Tell us your plans and we'll help put the whole trip together.</p>
+      <div class="pill-list">
+        <span class="pill">Match Tickets</span>
+        <span class="pill">Hotel Recommendations</span>
+        <span class="pill">Airport Transfers</span>
+        <span class="pill">City Guides</span>
+        <span class="pill">Stadium Directions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVE / FORMSPREE FORM ============ -->
+<section class="reserve" id="reserve">
+  <div class="container reserve-inner">
+    <div class="reserve-intro">
+      <p class="eyebrow eyebrow-light">Reserve Your World Cup Seat</p>
+      <h2 class="section-title section-title-light">Tell us what you're looking for</h2>
+      <p class="section-lede section-lede-light">
+        Complete the form and our team will help you find available tickets for your
+        preferred match and stadium. No commitment required &mdash; receive pricing and
+        availability within 24 hours.
+      </p>
+
+      <div class="how-it-works">
+        <h3>How it works</h3>
+        <ol>
+          <li>You tell us the match, city, stadium, and number of seats you need.</li>
+          <li>We check current availability and pricing for your request.</li>
+          <li>We reply by email or WhatsApp with options and next steps.</li>
+          <li>Once you confirm, we guide you through secure payment and ticket transfer.</li>
+        </ol>
+      </div>
+
+      <div class="contact-quick">
+        <a href="mailto:TicketJoe.LA@gmail.com">✉ TicketJoe.LA@gmail.com</a>
+        <a href="https://www.tiktok.com/@ticketjoe_merchant?_r=1&_t=ZN-979BiHsDNQM" target="_blank" rel="noopener">▶ @ticketjoe_merchant on TikTok</a>
+      </div>
+    </div>
+
+    <form class="reserve-form" id="reserveForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="New TicketJoe World Cup ticket request" />
+
+      <h3>Personal Details</h3>
+      <div class="form-row">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="Full Name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="Email" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="whatsapp">WhatsApp Number</label>
+          <input type="tel" id="whatsapp" name="WhatsApp Number" placeholder="+1 555 123 4567" />
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="Country" required />
+        </div>
+      </div>
+
+      <h3>Ticket Request</h3>
+      <div class="form-row">
+        <div class="field">
+          <label for="matchTeam">Match or Team</label>
+          <input type="text" id="matchTeam" name="Match or Team" placeholder="e.g. Argentina vs France" />
+        </div>
+        <div class="field">
+          <label for="reqHostCity">Host City</label>
+          <input type="text" id="reqHostCity" name="Host City" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="reqStadium">Stadium</label>
+          <input type="text" id="reqStadium" name="Stadium" />
+        </div>
+        <div class="field">
+          <label for="reqSeats">Number of Tickets</label>
+          <input type="number" id="reqSeats" name="Number of Tickets" min="1" max="20" value="2" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="reqCategory">Ticket Category</label>
+          <select id="reqCategory" name="Ticket Category">
+            <option value="">Select a category</option>
+            <option>VIP Hospitality</option>
+            <option>Premium Lower Bowl</option>
+            <option>Mid-Level Seats</option>
+            <option>Family Sections</option>
+            <option>Fan Sections</option>
+            <option>Accessible Seating</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget">Preferred Budget (per ticket, USD)</label>
+          <input type="text" id="budget" name="Preferred Budget" placeholder="e.g. $300 - $600" />
+        </div>
+      </div>
+
+      <h3>Travel Information</h3>
+      <div class="form-row form-row-checks">
+        <label class="check-field">
+          <input type="checkbox" name="Traveling from another country" value="Yes" />
+          Traveling from another country
+        </label>
+        <label class="check-field">
+          <input type="checkbox" name="Need hotel recommendations" value="Yes" />
+          Need hotel recommendations
+        </label>
+        <label class="check-field">
+          <input type="checkbox" name="Need airport transfer recommendations" value="Yes" />
+          Need airport transfer recommendations
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="notes">Anything else we should know?</label>
+        <textarea id="notes" name="Additional Notes" rows="3" placeholder="Travel dates, accessibility needs, group size, etc."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-gold form-submit">Send My Request</button>
+      <p class="form-fine">By submitting, you agree to be contacted by TicketJoe about your request. No payment is collected here.</p>
+
+      <p class="form-success" id="formSuccess" hidden>
+        ✅ Thanks! Your request has been sent. We'll be in touch within 24 hours.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <p class="eyebrow">Customer Testimonials</p>
+    <h2 class="section-title">Fans who found their seats with TicketJoe</h2>
+
+    <div class="testimonial-grid">
+      <blockquote class="testimonial">
+        <p>&ldquo;We needed four seats together for the Houston group stage match and TicketJoe sorted it within a day. Smooth from start to finish.&rdquo;</p>
+        <cite>&mdash; Daniela R., Guadalajara</cite>
+      </blockquote>
+      <blockquote class="testimonial">
+        <p>&ldquo;I was nervous about buying World Cup tickets from abroad. The team answered every question over WhatsApp before I committed.&rdquo;</p>
+        <cite>&mdash; Marcus T., London</cite>
+      </blockquote>
+      <blockquote class="testimonial">
+        <p>&ldquo;Got Fan Section tickets for the Atlanta quarter-final plus a hotel recommendation nearby. Made planning so much easier.&rdquo;</p>
+        <cite>&mdash; Priya S., Toronto</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <p class="eyebrow eyebrow-dark">FAQ</p>
+    <h2 class="section-title">Frequently asked questions</h2>
+
+    <div class="accordion" id="accordion">
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Where does TicketJoe source its tickets?
+        </button>
+        <div class="accordion-panel">
+          <p>TicketJoe is a ticket-access marketplace. We work with a network of verified sellers
+          and ticket platforms to help you find available seats. We'll always be transparent
+          with you about how a specific ticket will be delivered before you pay.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          How quickly will I hear back after submitting a request?
+        </button>
+        <div class="accordion-panel">
+          <p>Most requests receive a response with pricing and availability within 24 hours.
+          For urgent requests close to a match date, reach out to us directly on WhatsApp or TikTok.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Is submitting a request a commitment to buy?
+        </button>
+        <div class="accordion-panel">
+          <p>No. Submitting the form is simply a request for information. You'll receive pricing
+          and options, and you decide whether to proceed.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          How are tickets delivered?
+        </button>
+        <div class="accordion-panel">
+          <p>Delivery depends on the ticket type &mdash; this may be a mobile transfer, a digital
+          ticket app, or a physical pickup, depending on the host venue's official process.
+          We'll walk you through the exact steps for your specific tickets.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          Can you help with hotels and transport too?
+        </button>
+        <div class="accordion-panel">
+          <p>Yes. Let us know in the request form if you'd like hotel recommendations or
+          airport transfer suggestions for your host city, and we'll include those in our reply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark logo-mark-light">TJ</span>
+      <span class="logo-text">TicketJoe</span>
+      <p>World Cup Access</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Headquarters</h4>
+      <p>Los Angeles, California, USA</p>
+      <p>Serving football fans attending matches across the United States, Mexico, and Canada.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><a href="mailto:TicketJoe.LA@gmail.com">TicketJoe.LA@gmail.com</a></p>
+      <p><a href="https://www.tiktok.com/@ticketjoe_merchant?_r=1&_t=ZN-979BiHsDNQM" target="_blank" rel="noopener">TikTok: @ticketjoe_merchant</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick links</h4>
+      <p><a href="#cities">Host Cities</a></p>
+      <p><a href="#calendar">Tournament Calendar</a></p>
+      <p><a href="#reserve">Reserve a Seat</a></p>
+      <p><a href="#faq">FAQ</a></p>
+    </div>
+  </div>
+
+  <div class="footer-tagline">
+    <p>&ldquo;One Tournament. Three Nations. Endless Memories.&rdquo;</p>
+    <p class="footer-fine">© <span id="year"></span> TicketJoe World Cup Access. TicketJoe is an independent ticket-access marketplace and
+    is not affiliated with or endorsed by FIFA. "FIFA World Cup 2026™" is used for descriptive purposes only.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
